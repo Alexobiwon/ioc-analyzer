@@ -1,0 +1,16 @@
+[project]
+name = "ioc-analyzer"
+version = "2.0.0"
+description = "Security log IOC extraction, threat-intel enrichment, alerting and reporting"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.bandit]
+# Tests legitimately use assert (B101); the CI scans the application package.
+exclude_dirs = ["tests", "ci_demo", ".venv"]
+
+[tool.pylint.main]
+ignore = ["ci_demo"]

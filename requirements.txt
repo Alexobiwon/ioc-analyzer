@@ -1,0 +1,4 @@
+# Runtime dependencies for the IOC Analyzer
+requests>=2.32,<3          # HTTPS client for the AbuseIPDB threat-intel API
+python-dotenv>=1.0,<2      # loads secrets from a local .env file (never committed)
+matplotlib>=3.8,<4         # chart generation

@@ -1,0 +1,38 @@
+# Demo pipeline for the simple password_checker.py repository (Part 2 of the project).
+# Copy this file to .github/workflows/ci.yml in the demo repository.
+name: Secure Code Demo
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pylint:
+    name: Lint (Pylint)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Pylint
+        run: pip install pylint
+      - name: Run Pylint (must score 10/10)
+        run: pylint $(git ls-files '*.py') --fail-under=10
+
+  bandit:
+    name: Static analysis (Bandit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Bandit
+        run: pip install bandit
+      - name: Run Bandit (fails on any finding)
+        run: bandit -r . -f screen
